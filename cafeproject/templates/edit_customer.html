@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Customer</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; }
+    .form-box { max-width:400px; margin:60px auto; background:#fff; padding:30px;
+                border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    input { width:100%; padding:8px; margin:8px 0; box-sizing:border-box; }
+    button { padding:10px 20px; background:#2980b9; color:#fff; border:none;
+             border-radius:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="form-box">
+    <h2>Edit Customer</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+    <p><a href="{% url 'view_customers' %}">Back to list</a></p>
+</div>
+</body>
+</html>

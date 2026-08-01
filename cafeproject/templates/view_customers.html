@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Customer List</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; padding:30px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th, td { border:1px solid #ddd; padding:10px; text-align:center; }
+    th { background:#2c3e50; color:#fff; }
+    a.action { margin:0 5px; text-decoration:none; }
+    .add-btn { display:inline-block; margin-bottom:15px; padding:8px 18px;
+               background:#2980b9; color:#fff; border-radius:5px; text-decoration:none; }
+</style>
+</head>
+<body>
+<h2>Welcome, {{ user.username }}</h2>
+<p><a href="{% url 'logout' %}">Logout</a></p>
+<a href="{% url 'add_customer' %}" class="add-btn">+ Add Customer</a>
+<table>
+    <tr>
+        <th>Sl. No.</th><th>Name</th><th>Seat Number</th>
+        <th>Hours</th><th>Phone Number</th><th>Actions</th>
+    </tr>
+    {% for c in customers %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.seat_number }}</td>
+        <td>{{ c.hours }}</td>
+        <td>{{ c.phone }}</td>
+        <td>
+            <a class="action" href="{% url 'edit_customer' c.id %}">Edit</a>
+            <a class="action" href="{% url 'delete_customer' c.id %}"
+               onclick="return confirm('Delete this record?');">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No customers yet.</td></tr>
+    {% endfor %}
+</table>
+</body>
+</html>

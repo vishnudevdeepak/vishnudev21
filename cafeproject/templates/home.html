@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Internet Cafe Customer Record System</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; }
+    header { background:#2c3e50; color:#fff; padding:20px; text-align:center; }
+    .container { max-width:700px; margin:40px auto; background:#fff; padding:30px;
+                 border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); text-align:center; }
+    .btn { display:inline-block; padding:10px 25px; margin:10px; text-decoration:none;
+           background:#2980b9; color:#fff; border-radius:5px; font-weight:bold; }
+    .btn:hover { background:#1c5980; }
+    footer { text-align:center; padding:15px; background:#2c3e50; color:#fff;
+             position:fixed; bottom:0; width:100%; }
+</style>
+</head>
+<body>
+<header>
+    <h1>Internet Cafe Customer Record System</h1>
+</header>
+<div class="container">
+    <p>This application helps the internet cafe staff manage customer records
+       easily — track each customer's seat number, hours used, and contact
+       details, all in one place.</p>
+    <a href="{% url 'add_customer' %}" class="btn">Add Customer</a>
+    <a href="{% url 'view_customers' %}" class="btn">View Customers</a>
+</div>
+<footer>
+    &copy; 2026 CyberZone Internet Cafe. All rights reserved.
+</footer>
+</body>
+</html>

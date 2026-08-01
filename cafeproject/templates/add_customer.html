@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Customer</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; }
+    .form-box { max-width:400px; margin:60px auto; background:#fff; padding:30px;
+                border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    input { width:100%; padding:8px; margin:8px 0; box-sizing:border-box; }
+    button { padding:10px 20px; background:#27ae60; color:#fff; border:none;
+             border-radius:5px; cursor:pointer; }
+    .error { color:red; font-size:0.9em; }
+</style>
+<script>
+function validateForm() {
+    var inputs = document.querySelectorAll("#customerForm input[type=text]");
+    for (var i = 0; i < inputs.length; i++) {
+        if (inputs[i].value.trim() === "") {
+            alert("Please fill in all fields before submitting.");
+            inputs[i].focus();
+            return false;
+        }
+    }
+    return true;
+}
+</script>
+</head>
+<body>
+<div class="form-box">
+    <h2>Add New Customer</h2>
+    <form id="customerForm" method="post" onsubmit="return validateForm();">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    <p><a href="{% url 'view_customers' %}">Back to list</a></p>
+</div>
+</body>
+</html>
